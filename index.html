@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHT22 Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Environment Monitoring Dashboard (DHT22)</h1>
+        <div class="meta">Last updated: <span id="lastUpdate">--</span></div>
+      </div>
+      <span id="connBadge" class="badge warn">Waiting for setup</span>
+    </header>
+
+    <div class="grid">
+      <!-- SMART DHT22 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Primary Sensor (SMART)</div>
+            <div class="pin">DHT22 &bull; GPIO 4</div>
+          </div>
+          <span id="smartStatus" class="badge off">NO_DATA</span>
+        </div>
+        <div class="readings">
+          <div class="metric">
+            <div class="metric-label">Temperature</div>
+            <div class="metric-value" id="smartTemp">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Humidity</div>
+            <div class="metric-value" id="smartHum">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROL DHT22 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Control Sensor (CTRL)</div>
+            <div class="pin">DHT22 &bull; GPIO 18</div>
+          </div>
+          <span id="ctrlStatus" class="badge warn">NO_DATA</span>
+        </div>
+        <div class="readings">
+          <div class="metric">
+            <div class="metric-label">Temperature</div>
+            <div class="metric-value" id="ctrlTemp">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Humidity</div>
+            <div class="metric-value" id="ctrlHum">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUTS -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Output Status</div>
+            <div class="pin">Relay &amp; Status LED</div>
+          </div>
+        </div>
+        <div class="status-row">
+          <span>Relay (GPIO 26)</span>
+          <span id="relayState" class="badge off">NO_DATA</span>
+        </div>
+        <div class="status-row">
+          <span>Status LED (GPIO 2)</span>
+          <span id="ledState" class="badge off">NO_DATA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" id="note">Auto-refreshing every 2 seconds</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
